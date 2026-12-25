@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Victor Lee Walker</title>
 <meta name="theme-color" content="#34292f">
-<meta name="description" content="Victor Lee Walker — poet, writer, scholar. Poetry, prose, memory and imagination.">
-<title>Victor Lee Walker — Poet, Writer, Scholar</title>
 <link rel="stylesheet" href="../assets/styles.css">
 <link rel="stylesheet" href="../assets/interior.css">
 <style>
@@ -18,12 +17,28 @@
 .masthead nav .mobile-connect{display:none}
 @media(max-width:1100px){.masthead nav.open .mobile-connect{display:block}}
 @media(max-width:760px){.hero-statement .hero-monogram{font-size:3.3rem;margin-bottom:16px}}
+</style><style>
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,7vw,100px);padding-block:clamp(40px,7vw,90px);align-items:start}
+.contact-intro h1{font-size:clamp(3.4rem,7vw,6.5rem);margin-bottom:20px;color:var(--pale)}
+.contact-intro p:not(.eyebrow){color:var(--muted);font-size:1.1rem}
+.contact-form{background:#49343d;border:1px solid var(--line);padding:clamp(20px,4vw,40px);display:grid;gap:18px}
+.contact-form label{display:grid;gap:7px;font-weight:700;font-size:15px;color:var(--pale)}
+.contact-form input,.contact-form select,.contact-form textarea{min-width:0;width:100%;font:inherit;color:var(--pale);background:#34292f;border:1px solid #936e72;padding:12px;border-radius:0}
+.contact-form select{min-height:48px;color-scheme:dark}
+.contact-form textarea{min-height:160px;resize:vertical}
+.contact-form :is(input,select,textarea):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.contact-form .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form fieldset{border:0;padding:0;margin:0;display:grid;gap:16px}
+.contact-form fieldset[hidden]{display:none}
+.contact-form legend{font-weight:800;margin-bottom:14px;color:var(--rust)}
+.contact-form .action{border:0;justify-content:center;background:var(--rust);color:#34292f}
+.contact-form .action:disabled{opacity:.6;cursor:wait}
+.contact-form .privacy,.form-status{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.contact-layout,.contact-form .contact-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="masthead">
 <div class="masthead-inner">
 <a class="brand crowned-v" href="../home/" aria-label="Victor Lee Walker, home">
@@ -36,7 +51,7 @@
 </button>
 
 <nav id="nav" aria-label="Main navigation">
-<a href="../home/" aria-current="page">Home</a>
+<a href="../home/">Home</a>
 <a href="../about/">About</a>
 <a href="../writing/">Writing</a>
 <a href="../thegodsweinherit/">The Gods We Inherit</a>
@@ -50,212 +65,43 @@
 <a class="header-connect" href="../home/#connect">Connect <span aria-hidden="true">+</span></a>
 </div>
 </header>
-
-<main id="main">
-
-<section class="hero" aria-labelledby="hero-title">
-<div class="hero-heading shell">
-<div class="hero-topline">
-<span>Poet <i>·</i> Writer <i>·</i> Scholar</span>
-<span>Detroit / New York</span>
+<main id="main" class="shell contact-layout">
+<div class="contact-intro">
+<p class="eyebrow">Contact &amp; bookings</p>
+<h1>Contact<span class="period">.</span></h1>
+<p>For general inquiries or to invite me to a poetry reading, performance, or speaking engagement, please use the form.</p>
 </div>
-<h1 id="hero-title">VICTOR LEE <span>WALKER<span class="period">.</span></span></h1>
+<form id="inquiry" class="contact-form" action="https://script.google.com/macros/s/AKfycbymeHt206rVXeu2ZppkRMjkEXWp7u4CiQPJ_2I6h0MNYTiWUUuRLpYs2VM_ngghl-w-/exec" method="POST" target="contact-response">
+<div class="contact-row">
+<label>Name <input name="name" autocomplete="name" required maxlength="150"></label>
+<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 </div>
-
-<div class="hero-visual">
-<figure>
-<img src="../assets/victor-closeup.jpeg" alt="Black-and-white close-up portrait of Victor Lee Walker" fetchpriority="high" onerror="this.hidden=true">
-</figure>
-<div class="hero-statement">
-<div class="crowned-v hero-monogram" aria-hidden="true"><span class="crown"></span><span class="letter-v">V</span></div>
-<p>At the intersection of <em>memory, language &amp; imagination.</em></p>
-<a href="#writing" class="hero-link">Explore the work</a>
+<label>Reason for contacting me
+<select name="reason" id="reason" required>
+<option value="" disabled selected>Select an option</option>
+<option>General question</option>
+<option>Poetry reading</option>
+<option>Performance</option>
+<option>Speaking engagement</option>
+</select>
+</label>
+<fieldset id="event-fields" hidden disabled>
+<legend>Event details (if known)</legend>
+<label>Organization <input name="organization" maxlength="150"></label>
+<div class="contact-row">
+<label>Event date <input name="event_date" type="date"></label>
+<label>Location or virtual event <input name="location" maxlength="200"></label>
 </div>
-</div>
-
-<div class="hero-index shell">
-<a href="#featured">Featured poem <span>The Gods We Inherit</span></a>
-<a href="#projects">Literary research <span>Afrosurreal Lab</span></a>
-<a href="#about">About the poet <span>Victor Lee Walker</span></a>
-</div>
-</section>
-
-<section class="featured" id="featured" aria-labelledby="feature-title">
-<div class="shell feature-layout">
-
-<div class="feature-intro">
-<div class="eyebrow"><span class="dash"></span> A poem that changes with every reading</div>
-<h2 id="feature-title">The Gods<br>We <em>Inherit.</em></h2>
-<p>An interactive poem about the things we are asked to inherit before we have the language to question them.</p>
-<div class="feature-stats">
-<span>15 choices</span>
-<span>1,073,741,824 possible versions</span>
-</div>
-<a class="action" href="../thegodsweinherit/">Enter the poem</a>
-</div>
-
-<a class="poem-poster" href="../thegodsweinherit/" aria-label="Enter The Gods We Inherit interactive poem">
-<span class="poster-meta">An interactive poem<br>by Victor Lee Walker</span>
-<div class="poster-art" aria-hidden="true">
-<span class="orbit"></span>
-<span class="orbit orbit2"></span>
-<span class="orbit orbit3"></span>
-<span class="poster-letter">G</span>
-<span class="poster-letter second">I</span>
-</div>
-<span class="poster-title">THE GODS<br>WE INHERIT</span>
-<span class="poster-foot">Fifteen choices. More than a billion possibilities.</span>
-</a>
-
-</div>
-</section>
-
-<section class="writing shell" id="writing" aria-labelledby="writing-title">
-
-<div class="section-top">
-<div>
-<p class="eyebrow">Selected publications</p>
-<h2 id="writing-title">The writing desk<span>.</span></h2>
-</div>
-<a href="../writing/" class="text-link">All writing</a>
-</div>
-
-<figure class="writing-photo">
-<img src="../assets/victor-writing.jpeg" alt="Victor Lee Walker writing in silhouette beside a river with the city skyline beyond" loading="lazy">
-</figure>
-
-<div class="writing-list" id="writing-list">
-
-<article class="work" data-kind="essay">
-<span class="work-kind">Essay</span>
-<h3>A Ritual of Borrowed Time</h3>
-<p>What it means to wait for a kidney while Black in America.</p>
-<a href="https://sierradonor.org/news/a-ritual-of-borrowed-time-victor-lee-walker-on-the-reality-of-waiting-for-a-kidney-as-a-black-american/" class="work-link">Discover essay</a>
-</article>
-
-<article class="work" data-kind="essay">
-<span class="work-kind">Opinion</span>
-<h3>Bronx Riders Deserves More, For Less</h3>
-<p>On the importance of equitable public transit.</p>
-<a href="https://eldiariony.com/2026/05/28/bronx-riders-deserves-more-for-less/" class="work-link">Read article</a>
-</article>
-
-</div>
-</section>
-
-<section id="about" class="about" aria-labelledby="about-title">
-<div class="shell about-layout">
-
-<figure class="about-photo">
-<img src="../assets/victor-about.jpeg" alt="Victor Lee Walker smiling beside a vintage car" loading="lazy">
-</figure>
-
-<div class="about-copy">
-<span class="eyebrow">About the poet</span>
-<h2 id="about-title">A life in<br>language<span>.</span></h2>
-<p class="about-lead">Victor Lee Walker is a Detroit-born poet, writer, and scholar based in the Bronx, New York.</p>
-<p>His creative and scholarly work explores memory, identity, and the possibilities of the Black imagination. A graduate of Lehman College in Africana Studies, he is pursuing an M.A. in English with a concentration in Creative Writing (Poetry).</p>
-<div class="inline-actions">
-<a class="action" href="../about/">Read biography</a>
-<a class="text-link" href="../cv/">CV</a>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="projects shell" id="projects" aria-labelledby="projects-title">
-
-<div class="section-top">
-<div>
-<p class="eyebrow">Cultural work &amp; discovery</p>
-<h2 id="projects-title">Other worlds<span>.</span></h2>
-</div>
-</div>
-
-<div class="project-stack">
-
-<article class="project afrosurreal">
-<div class="project-cover">
-<span>AFRO<br>SURREAL<br><em>LAB.</em></span>
-<i aria-hidden="true"></i>
-</div>
-<div class="project-info">
-<span class="eyebrow">Literary research</span>
-<h3>Afrosurreal Lab</h3>
-<p>Reshaping the future-past through collective imagination.</p>
-<a href="https://afrosurreallab.org/" class="text-link">Explore the lab</a>
-</div>
-</article>
-
-<article class="project igneous">
-<div class="project-info">
-<span class="eyebrow">Independent poetry journal</span>
-<h3>Igneous Journal</h3>
-<p>A space for Black voices and poetic discovery. Centering poetry across the African diaspora.</p>
-<p class="launch">Coming April 2027</p>
-</div>
-<div class="project-cover">
-<span>IGNEOUS<br><em>JOURNAL.</em></span>
-<i aria-hidden="true"></i>
-</div>
-</article>
-
-</div>
-</section>
-
-<section class="media" id="media" aria-labelledby="media-title">
-<div class="shell media-layout">
-
-<div>
-<p class="eyebrow">Conversations &amp; appearances</p>
-<h2 id="media-title">In the<br>world<span>.</span></h2>
-<a href="../interviews-media/" class="text-link">All media</a>
-
-<figure class="media-photo">
-<img src="../assets/victor-speaking.jpeg" alt="Victor Lee Walker speaking at a lectern with a microphone" loading="lazy">
-</figure>
-</div>
-
-<div class="media-list">
-
-<article>
-<p class="work-kind">December 2026 · Radio</p>
-<h3>Full Circle Radio with Ms. Wanda</h3>
-<p>KDEE 97.5 FM · Sacramento</p>
-<a href="https://sierradonor.org/news/a-ritual-of-borrowed-time-victor-lee-walker-on-the-reality-of-waiting-for-a-kidney-as-a-black-american/" class="text-link">About the conversation</a>
-</article>
-
-<article>
-<p class="work-kind">May 2026 · Opinion</p>
-<h3>Bronx Riders Deserves More, For Less</h3>
-<p>El Diario</p>
-<a href="https://eldiariony.com/2026/05/28/bronx-riders-deserves-more-for-less/" class="text-link">Read the article</a>
-</article>
-
-</div>
-</div>
-</section>
-
-<section class="journal" aria-labelledby="journal-title">
-<div class="shell journal-layout">
-
-<div>
-<span class="eyebrow">Personal reflections</span>
-<h2 id="journal-title">Gratitude<br><em>Journal.</em></h2>
-<p>Making room for the ordinary moments, memories, and people that give life meaning.</p>
-<a href="../gratitude-journal/" class="action">Read the journal</a>
-</div>
-
-<figure class="journal-photo">
-<img src="../assets/victor-journal.jpeg" alt="Victor Lee Walker sitting in sunlight beside a red mug" loading="lazy">
-</figure>
-
-</div>
-</section>
-
+</fieldset>
+<label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+<input name="token" type="hidden" id="request-token">
+<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" hidden>
+<p class="privacy">Your information will be used to respond to your inquiry. An inquiry does not confirm a booking.</p>
+<button class="action" type="submit">Send inquiry</button>
+<p class="form-status" id="status" role="status" aria-live="polite"></p>
+</form>
+<iframe name="contact-response" title="Contact form response" hidden></iframe>
 </main>
-
 <footer id="connect">
 <div class="shell footer-content">
 
@@ -278,28 +124,31 @@
 
 </div>
 </footer>
-
+<script src="../assets/site-nav.js"></script>
 <script>
-const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#nav');
-
-function setMenu(open){
-toggle.setAttribute('aria-expanded',String(open));
-toggle.querySelector('.sr-only').textContent=open?'Close menu':'Open menu';
-nav.classList.toggle('open',open);
-}
-
-toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
-
-nav.addEventListener('click',e=>{
-if(e.target.closest('a'))setMenu(false)
+const form=document.querySelector('#inquiry'),reason=document.querySelector('#reason'),eventFields=document.querySelector('#event-fields'),status=document.querySelector('#status'),send=form.querySelector('button[type=submit]');
+function showDetails(){const show=reason.value!==''&&reason.value!=='General question';eventFields.hidden=!show;eventFields.disabled=!show}
+reason.addEventListener('change',showDetails);showDetails();
+let pendingToken='',timer;
+form.addEventListener('submit',e=>{
+  if(send.disabled){e.preventDefault();return;}
+  pendingToken=crypto.randomUUID();
+  document.querySelector('#request-token').value=pendingToken;
+  send.disabled=true;
+  status.textContent='Sending your inquiry…';
+  timer=setTimeout(()=>{
+    pendingToken='';send.disabled=false;
+    status.textContent='We could not confirm your inquiry. Please wait before trying again.';
+  },30000);
 });
-
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape'&&nav.classList.contains('open')){
-setMenu(false);
-toggle.focus();
-}
+window.addEventListener('message',e=>{
+  const allowed=e.origin==='https://script.google.com'||e.origin==='https://script.googleusercontent.com'||/^https:\/\/[a-z0-9.-]+-script\.googleusercontent\.com$/.test(e.origin);
+  const data=e.data;
+  if(!allowed||!pendingToken||!data||data.type!=='vlw-contact-result'||data.token!==pendingToken)return;
+  clearTimeout(timer);pendingToken='';send.disabled=false;
+  status.textContent=data.message;
+  if(data.ok===true){form.reset();showDetails();}
 });
 </script>
-
-</body></html>
+</body>
+</html>
