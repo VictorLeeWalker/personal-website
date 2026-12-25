@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Victor Lee Walker</title>
+<meta name="theme-color" content="#34292f">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/interior.css">
+<style>
+.hero-statement .hero-monogram{display:flex;width:fit-content;font-size:4.1rem;margin:0 auto 20px}
+.social-icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.social-icons a{display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;color:var(--rust);transition:background .2s,color .2s}
+.social-icons a:hover{background:var(--rust);color:#34292f}
+.social-icons svg{width:23px;height:23px}
+.contact-link{margin-top:10px;align-self:flex-start}
+.masthead nav .mobile-connect{display:none}
+@media(max-width:1100px){.masthead nav.open .mobile-connect{display:block}}
+@media(max-width:760px){.hero-statement .hero-monogram{font-size:3.3rem;margin-bottom:16px}}
+</style><style>
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,7vw,100px);padding-block:clamp(40px,7vw,90px);align-items:start}
+.contact-intro h1{font-size:clamp(3.4rem,7vw,6.5rem);margin-bottom:20px;color:var(--pale)}
+.contact-intro p:not(.eyebrow){color:var(--muted);font-size:1.1rem}
+.contact-form{background:#49343d;border:1px solid var(--line);padding:clamp(20px,4vw,40px);display:grid;gap:18px}
+.contact-form label{display:grid;gap:7px;font-weight:700;font-size:15px;color:var(--pale)}
+.contact-form input,.contact-form select,.contact-form textarea{min-width:0;width:100%;font:inherit;color:var(--pale);background:#34292f;border:1px solid #936e72;padding:12px;border-radius:0}
+.contact-form select{min-height:48px;color-scheme:dark}
+.contact-form textarea{min-height:160px;resize:vertical}
+.contact-form :is(input,select,textarea):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.contact-form .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form fieldset{border:0;padding:0;margin:0;display:grid;gap:16px}
+.contact-form fieldset[hidden]{display:none}
+.contact-form legend{font-weight:800;margin-bottom:14px;color:var(--rust)}
+.contact-form .action{border:0;justify-content:center;background:var(--rust);color:#34292f}
+.contact-form .action:disabled{opacity:.6;cursor:wait}
+.contact-form .privacy,.form-status{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.contact-layout,.contact-form .contact-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="masthead-inner">
+<a class="brand crowned-v" href="../home/" aria-label="Victor Lee Walker, home">
+<span class="crown" aria-hidden="true"></span>
+<span class="letter-v" aria-hidden="true">V</span>
+</a>
+
+<button class="menu-toggle" aria-expanded="false" aria-controls="nav" type="button">
+<span></span><span></span><span class="sr-only">Open menu</span>
+</button>
+
+<nav id="nav" aria-label="Main navigation">
+<a href="../home/">Home</a>
+<a href="../about/">About</a>
+<a href="../writing/">Writing</a>
+<a href="../thegodsweinherit/">The Gods We Inherit</a>
+<a href="../home/#projects">Projects</a>
+<a href="../interviews-media/">Media</a>
+<a href="../gratitude-journal/">Journal</a>
+<a href="../cv/">CV</a>
+<a class="mobile-connect" href="../home/#connect">Connect</a>
+</nav>
+
+<a class="header-connect" href="../home/#connect">Connect <span aria-hidden="true">+</span></a>
+</div>
+</header>
+<main id="main" class="shell contact-layout">
+<div class="contact-intro">
+<p class="eyebrow">Contact &amp; bookings</p>
+<h1>Contact<span class="period">.</span></h1>
+<p>For general inquiries or to invite me to a poetry reading, performance, or speaking engagement, please use the form.</p>
+</div>
+<form id="inquiry" class="contact-form" action="https://script.google.com/macros/s/AKfycbymeHt206rVXeu2ZppkRMjkEXWp7u4CiQPJ_2I6h0MNYTiWUUuRLpYs2VM_ngghl-w-/exec" method="POST" target="contact-response">
+<div class="contact-row">
+<label>Name <input name="name" autocomplete="name" required maxlength="150"></label>
+<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+</div>
+<label>Reason for contacting me
+<select name="reason" id="reason" required>
+<option value="" disabled selected>Select an option</option>
+<option>General question</option>
+<option>Poetry reading</option>
+<option>Performance</option>
+<option>Speaking engagement</option>
+</select>
+</label>
+<fieldset id="event-fields" hidden disabled>
+<legend>Event details (if known)</legend>
+<label>Organization <input name="organization" maxlength="150"></label>
+<div class="contact-row">
+<label>Event date <input name="event_date" type="date"></label>
+<label>Location or virtual event <input name="location" maxlength="200"></label>
+</div>
+</fieldset>
+<label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+<input name="token" type="hidden" id="request-token">
+<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" hidden>
+<p class="privacy">Your information will be used to respond to your inquiry. An inquiry does not confirm a booking.</p>
+<button class="action" type="submit">Send inquiry</button>
+<p class="form-status" id="status" role="status" aria-live="polite"></p>
+</form>
+<iframe name="contact-response" title="Contact form response" hidden></iframe>
+</main>
+<footer id="connect">
+<div class="shell footer-content">
+
+<div>
+<p class="eyebrow">Victor Lee Walker</p>
+<h2>Let's connect<span>.</span></h2>
+<p>Poet · Writer · Scholar</p>
+</div>
+
+<div class="footer-links"><div class="social-icons" aria-label="Social media">
+<a href="https://www.instagram.com/victorleewalker/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
+<a href="https://www.tiktok.com/@victorleewalker" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.1V15a6 6 0 1 1-6-6h1v3.1a3 3 0 1 0 2 2.9z"/></svg></a>
+<a href="https://www.youtube.com/@victorleewalker" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 8.5v7l6-3.5z" fill="#34292f"/></svg></a>
+</div><a class="contact-link text-link" href="../contact/">Contact &amp; bookings</a></div>
+
+<div class="footer-bottom">
+<span>© 2026 Victor Lee Walker</span>
+<a href="#main">Back to top</a>
+</div>
+
+</div>
+</footer>
+<script src="../assets/site-nav.js"></script>
+<script>
+const form=document.querySelector('#inquiry'),reason=document.querySelector('#reason'),eventFields=document.querySelector('#event-fields'),status=document.querySelector('#status'),send=form.querySelector('button[type=submit]');
+function showDetails(){const show=reason.value!==''&&reason.value!=='General question';eventFields.hidden=!show;eventFields.disabled=!show}
+reason.addEventListener('change',showDetails);showDetails();
+let pendingToken='',timer;
+form.addEventListener('submit',e=>{
+  if(send.disabled){e.preventDefault();return;}
+  pendingToken=crypto.randomUUID();
+  document.querySelector('#request-token').value=pendingToken;
+  send.disabled=true;
+  status.textContent='Sending your inquiry…';
+  timer=setTimeout(()=>{
+    pendingToken='';send.disabled=false;
+    status.textContent='We could not confirm your inquiry. Please wait before trying again.';
+  },30000);
+});
+window.addEventListener('message',e=>{
+  const allowed=e.origin==='https://script.google.com'||e.origin==='https://script.googleusercontent.com'||/^https:\/\/[a-z0-9.-]+-script\.googleusercontent\.com$/.test(e.origin);
+  const data=e.data;
+  if(!allowed||!pendingToken||!data||data.type!=='vlw-contact-result'||data.token!==pendingToken)return;
+  clearTimeout(timer);pendingToken='';send.disabled=false;
+  status.textContent=data.message;
+  if(data.ok===true){form.reset();showDetails();}
+});
+</script>
+</body>
+</html>
