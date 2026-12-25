@@ -8,6 +8,17 @@
 <title>Victor Lee Walker — Poet, Writer, Scholar</title>
 <link rel="stylesheet" href="../assets/styles.css">
 <link rel="stylesheet" href="../assets/interior.css">
+<style>
+.hero-statement .hero-monogram{display:flex;width:fit-content;font-size:4.1rem;margin:0 auto 20px}
+.social-icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.social-icons a{display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;color:var(--rust);transition:background .2s,color .2s}
+.social-icons a:hover{background:var(--rust);color:#34292f}
+.social-icons svg{width:23px;height:23px}
+.contact-link{margin-top:10px;align-self:flex-start}
+.masthead nav .mobile-connect{display:none}
+@media(max-width:1100px){.masthead nav.open .mobile-connect{display:block}}
+@media(max-width:760px){.hero-statement .hero-monogram{font-size:3.3rem;margin-bottom:16px}}
+</style>
 </head>
 <body>
 
@@ -33,6 +44,7 @@
 <a href="../interviews-media/">Media</a>
 <a href="../gratitude-journal/">Journal</a>
 <a href="../cv/">CV</a>
+<a class="mobile-connect" href="../home/#connect">Connect</a>
 </nav>
 
 <a class="header-connect" href="../home/#connect">Connect <span aria-hidden="true">+</span></a>
@@ -55,6 +67,7 @@
 <img src="../assets/victor-closeup.jpeg" alt="Black-and-white close-up portrait of Victor Lee Walker" fetchpriority="high" onerror="this.hidden=true">
 </figure>
 <div class="hero-statement">
+<div class="crowned-v hero-monogram" aria-hidden="true"><span class="crown"></span><span class="letter-v">V</span></div>
 <p>At the intersection of <em>memory, language &amp; imagination.</em></p>
 <a href="#writing" class="hero-link">Explore the work</a>
 </div>
@@ -252,11 +265,11 @@
 <p>Poet · Writer · Scholar</p>
 </div>
 
-<div class="footer-links">
-<a href="../about/">Biography</a>
-<a href="../cv/">Curriculum vitae</a>
-<a href="mailto:victor@victorleewalker.com">Email Victor</a>
-</div>
+<div class="footer-links"><div class="social-icons" aria-label="Social media">
+<a href="https://www.instagram.com/victorleewalker/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
+<a href="https://www.tiktok.com/@victorleewalker" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.1V15a6 6 0 1 1-6-6h1v3.1a3 3 0 1 0 2 2.9z"/></svg></a>
+<a href="https://www.youtube.com/@victorleewalker" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 8.5v7l6-3.5z" fill="#34292f"/></svg></a>
+</div><a class="contact-link text-link" href="../contact/">Contact &amp; bookings</a></div>
 
 <div class="footer-bottom">
 <span>© 2026 Victor Lee Walker</span>
