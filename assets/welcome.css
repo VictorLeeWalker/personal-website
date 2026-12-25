@@ -1,0 +1,16 @@
+/* Welcome pages use the author's established centered, serif entry design. */
+.welcome-page{min-height:100vh;background:#49343d;color:#f2e6dc}
+.welcome-main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:36px 24px;text-align:center}
+.welcome-content{width:min(100%,860px);display:flex;flex-direction:column;align-items:center;gap:28px}
+.welcome-mark.crowned-v{font-size:clamp(6.2rem,15vw,11.2rem);margin:0;animation:welcome-in .7s ease-out both}
+.welcome-content h1{font:400 clamp(30px,7vw,68px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:.015em;text-transform:uppercase;color:#f2e6dc;animation:welcome-in .7s .14s ease-out both}
+.welcome-content h1 span{display:block}
+.welcome-content h1 .welcome-middle{font-size:clamp(18px,3.6vw,34px);line-height:1.35;margin-top:5px;letter-spacing:.035em}
+.welcome-content h1 .welcome-name{font-size:clamp(23px,7vw,56px);white-space:nowrap;line-height:1.2;letter-spacing:.012em;margin-top:5px}
+.welcome-rule{height:3px;width:62px;background:#c18a79;margin:0;animation:welcome-in .7s .22s ease-out both}
+.welcome-enter{display:inline-grid;place-items:center;min-height:44px;padding:8px 18px;border:0;background:transparent;color:#edbbaa;font:400 clamp(24px,4vw,33px)/1.5 Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none;transition:color .18s;animation:welcome-in .7s .3s ease-out both}
+.welcome-enter:hover{color:#f2e6dc;text-decoration:underline;text-underline-offset:6px}
+.welcome-enter:focus-visible{outline:3px solid #edbbaa;outline-offset:5px}
+@keyframes welcome-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.welcome-main{padding-inline:20px}.welcome-content{gap:22px}}
+@media(prefers-reduced-motion:reduce){.welcome-content *{animation:none!important;transition:none!important}}

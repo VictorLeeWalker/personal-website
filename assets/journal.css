@@ -1,0 +1,50 @@
+/* Journal application styles. Existing database, owner/editor controls, and publication logic are unchanged. */
+.journal-page [hidden]{display:none!important}
+.journal-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(25px,6vw,70px);align-items:center;padding-block:clamp(45px,7vw,90px)}
+.journal-title{font:600 clamp(2.9rem,6.5vw,6.2rem)/.96 var(--display);letter-spacing:-.07em;margin-bottom:22px}
+.journal-intro .author{font-size:clamp(17px,2.5vw,22px);font-weight:600;color:var(--muted);margin-bottom:16px}
+.journal-intro .subtitle{font:italic 400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif);color:var(--rust);max-width:23ch;margin-bottom:23px}
+.journal-intro figure{aspect-ratio:3/2;overflow:hidden}
+.journal-intro .author-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:75% 50%}
+.journal-philosophy{border-top:1px solid var(--line);padding-block:35px 50px}
+.journal-philosophy p{max-width:80ch;font:400 clamp(1.3rem,2.3vw,1.75rem)/1.55 var(--serif);margin:auto;color:var(--pale)}
+.journal-entries{max-width:900px;padding-block:30px 50px;border-top:1px solid var(--line);font-size:17px}
+.journal-page .owner-link{background:none;border:0;padding:6px 0;color:var(--wine);text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-size:14px}
+.journal-entries .archive{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--line)}
+.journal-entries .archive label{margin:0}
+.journal-entries .archive-count,.journal-entries .date{color:var(--muted);font-size:14px}
+.journal-entries .archive-count{margin-bottom:20px}
+.journal-entries .entry,.journal-entries .panel{background:#49343d;padding:clamp(20px,4vw,36px);margin-bottom:26px;border:1px solid var(--line)}
+.journal-entries .entry h2,.journal-entries .panel h2{font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.2;margin:10px 0 18px}
+.journal-entries h3{font-size:1.4rem;letter-spacing:-.025em;line-height:1.25;margin-bottom:12px}
+.journal-entries .entry-body,.journal-entries .editor{white-space:pre-wrap;overflow-wrap:anywhere;font:400 1.22rem/1.7 var(--serif);color:var(--pale)}
+.journal-entries .entry-body p{margin:0 0 1em;max-width:none}
+.journal-entries .entry-body a{color:var(--wine);text-decoration:underline}
+.journal-entries .entry-body img,.journal-entries .editor img{max-width:100%;display:block;height:auto;margin:15px auto}
+.journal-entries figure{margin:24px 0}
+.journal-entries figcaption{font-size:14px;font-style:italic;text-align:center;color:var(--muted)}
+.journal-entries button{cursor:pointer;font:inherit;font-size:14px;font-weight:800;background:#e5b4a3;color:#34292f;border:1px solid #e5b4a3;padding:10px 16px;min-height:42px}
+.journal-entries button:hover{background:#f2d3c3}
+.journal-entries button:disabled,.journal-page .owner-link:disabled{opacity:.6;cursor:default}
+.journal-entries input,.journal-entries select,.journal-entries textarea{max-width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);padding:10px 13px;background:#34292f}
+.journal-entries input,.journal-entries textarea{width:100%;margin:5px 0 15px}
+.journal-entries input::placeholder{color:#d6c4be}
+.journal-entries label{display:block;margin-top:12px;color:var(--pale);font-size:15px;font-weight:700}
+.journal-entries .toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:10px;background:#3e2d36;border:1px solid var(--line)}
+.journal-entries .toolbar button{background:#513a40;color:var(--pale);border-color:var(--line);min-height:36px;padding:6px 10px}
+.journal-entries .editor{min-height:300px;padding:18px;border:1px solid var(--line);border-top:0;background:#34292f;margin-bottom:15px}
+.journal-entries .editor:empty::before{content:"Begin writing your journal entry...";color:var(--muted);pointer-events:none}
+.journal-entries .photo-panel,.journal-entries .schedule-panel{padding:18px;background:#3e2d36;border:1px solid var(--line);margin-bottom:20px}
+.journal-entries .schedule-panel select{width:100%}
+.journal-entries .help{color:var(--muted);font-size:14px;margin-bottom:14px}
+.journal-entries .admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.journal-entries .heart{background:none;border:0;color:#f1b3ad;font-size:22px;padding:8px 0;margin-top:15px}
+.journal-entries .secondary{background:#34292f;color:var(--wine);border-color:var(--line)}
+.journal-entries .scheduled-label{display:inline-block;font-size:13px;padding:3px 10px;background:#34292f;border:1px solid var(--line);margin-bottom:12px}
+.journal-entries .scheduled-date,.journal-entries .status{color:var(--wine);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-bottom:12px}
+.journal-original{color:var(--muted);font-size:14px;padding-bottom:26px}
+.journal-signoff{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+.journal-signoff p{margin:0 0 8px}
+.journal-signoff a{color:var(--wine);text-decoration:underline}
+.journal-entries button:focus-visible,.journal-entries input:focus-visible,.journal-entries select:focus-visible,.journal-entries .editor:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:760px){.journal-intro{grid-template-columns:1fr}.journal-title{font-size:clamp(3rem,13vw,5.4rem)}.journal-philosophy p{font-size:1.25rem}.journal-entries .entry-body,.journal-entries .editor{font-size:1.15rem}}

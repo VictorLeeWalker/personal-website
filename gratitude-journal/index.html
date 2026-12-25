@@ -1,3 +1,301 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gratitude Journal | Victor Lee Walker</title><link rel="stylesheet" href="../assets/site.css"></head>
-<body class=""><a class="skip" href="#main">Skip to main content</a><header><a class="brand" href="../">Official Site | Victor Lee Walker</a><nav aria-label="Main navigation"><a href="../home/">Home</a><a href="../about/">About</a><a href="../thegodsweinherit/">The Gods We Inherit</a><a href="../gratitude-journal/" aria-current="page">Gratitude Journal</a><a href="../writing/">Writing</a><a href="../interviews-media/">Interviews &amp; Media</a><a href="../cv/">CV</a></nav></header><main id="main"><iframe class="embed" src="https://victorleewalker.github.io/kindness-and-gratitude/" title="Gratitude Journal" allow="fullscreen" allowfullscreen></iframe><p class="fallback"><a href="https://victorleewalker.github.io/kindness-and-gratitude/" target="_blank" rel="noopener">Open Gratitude Journal in a separate tab</a></p></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#34292f"><title>Gratitude Journal — Victor Lee Walker</title><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/interior.css"><link rel="stylesheet" href="../assets/journal.css"><meta name="description" content="The personal journal of Victor Lee Walker. Cultivating gratitude. Practicing kindness. Becoming more human."></head>
+<body class="journal-page"><a class="skip" href="#main">Skip to main content</a><header class="masthead"><div class="masthead-inner"><a class="brand crowned-v" href="../home/" aria-label="Victor Lee Walker, home"><span class="crown" aria-hidden="true"></span><span class="letter-v" aria-hidden="true">V</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav" type="button"><span></span><span></span><span class="sr-only">Open menu</span></button><nav id="nav" aria-label="Main navigation"><a href="../home/">Home</a><a href="../about/">About</a><a href="../writing/">Writing</a><a href="../thegodsweinherit/">The Gods We Inherit</a><a href="../home/#projects">Projects</a><a href="../interviews-media/">Media</a><a href="../gratitude-journal/" aria-current="page">Journal</a><a href="../cv/">CV</a></nav><a class="header-connect" href="../home/#connect">Connect <span aria-hidden="true">+</span></a></div></header><main id="main"><section class="journal-intro shell"><div class="journal-intro-copy"><h1 class="journal-title">The Art of Being Kind and Grateful</h1>
+
+  <p class="author">
+    The Personal Journal of Victor Lee Walker
+  </p>
+
+  <div class="subtitle">
+    Cultivating gratitude. Practicing kindness.
+    Becoming more human.
+  </div>
+
+  <button id="ownerLogin" class="owner-link">
+    Owner Login
+  </button>
+
+  </div><figure><img class="author-photo" src="../assets/victor-journal-original.jpeg" alt="Victor Lee Walker wearing a green shirt beside a textured wall">
+
+  </figure></section><section class="journal-philosophy shell"><p class="philosophy">
+    I believe that kindness and gratitude are not simply
+    feelings we experience but practices we must intentionally
+    cultivate. In a world that often encourages us to focus
+    on what we lack, what disappoints us, and what separates
+    us from one another, I want to become more conscious
+    of the goodness that exists within and around me.
+    Monday through Friday, I will share my reflections here
+    as part of an ongoing commitment to practicing gratitude
+    and kindness. This journal is a space for recognizing
+    the things for which I am grateful, being more intentional
+    about the kindness I extend to others and to myself,
+    and appreciating the extraordinary possibilities within
+    ordinary moments. It is not about pretending that life
+    is always beautiful or ignoring its difficulties.
+    Rather, it is about learning to acknowledge the beauty
+    that can exist alongside those difficulties and becoming
+    a more compassionate, thoughtful, and grateful human being.
+  </p>
+
+</section><div class="journal-entries shell">
+
+<p id="message" class="status" role="status" aria-live="polite"></p>
+
+<section id="loginPanel" class="panel" hidden>
+
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Sign In</button>
+
+    <button id="forgotPassword" class="owner-link" type="button">
+      Forgot Password?
+    </button>
+
+    <p id="loginMessage" class="status" role="status"></p>
+
+  </form>
+
+</section>
+
+<section id="resetPanel" class="panel" hidden>
+
+  <h2>Reset Your Password</h2>
+
+  <form id="resetForm">
+
+    <label for="newPassword">New Password</label>
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+
+    <label for="confirmPassword">Confirm New Password</label>
+    <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+
+    <button type="submit">Save New Password</button>
+
+    <p id="resetMessage" class="status" role="status"></p>
+
+  </form>
+
+</section>
+
+<section id="adminPanel" class="panel" hidden>
+
+  <h2 id="editorHeading">New Journal Entry</h2>
+
+  <form id="entryForm">
+
+    <label for="entryDate">Journal Entry Date</label>
+    <input id="entryDate" type="date" readonly>
+
+    <label for="entryTitle">Title</label>
+    <input id="entryTitle" type="text" required>
+
+    <label id="bodyLabel">Journal Entry</label>
+
+    <div class="toolbar" role="toolbar" aria-label="Text formatting">
+
+      <button type="button" data-command="bold" aria-label="Bold"><strong>B</strong></button>
+
+      <button type="button" data-command="italic" aria-label="Italic"><em>I</em></button>
+
+      <button type="button" data-command="underline" aria-label="Underline"><u>U</u></button>
+
+      <button type="button" data-command="insertUnorderedList">Bullets</button>
+
+      <button type="button" data-command="insertOrderedList">Numbering</button>
+
+      <button type="button" id="addLink">Link</button>
+
+      <button type="button" id="showPhoto">Add Photo</button>
+
+      <button type="button" data-command="undo">Undo</button>
+
+      <button type="button" data-command="redo">Redo</button>
+
+      <button type="button" data-command="removeFormat">Clear Format</button>
+
+    </div>
+
+    <div id="entryBody" class="editor" contenteditable="true" role="textbox" aria-labelledby="bodyLabel" aria-multiline="true" spellcheck="true"></div>
+
+    <section id="photoPanel" class="photo-panel" hidden>
+
+      <h3>Add a Photograph</h3>
+
+      <label for="photoFile">Choose a photograph</label>
+      <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+
+      <label for="photoAlt">Describe the photograph</label>
+      <input id="photoAlt" type="text" placeholder="Description for readers using screen readers">
+
+      <label for="photoCaption">Caption (optional)</label>
+      <input id="photoCaption" type="text" placeholder="Write a caption">
+
+      <p class="help">
+        Maximum file size: 10 MB.
+        JPG, PNG, WEBP and GIF images are supported.
+        Uploaded photographs are publicly accessible,
+        including photographs for scheduled entries.
+      </p>
+
+      <button type="button" id="uploadPhoto">
+        Upload and Insert Photo
+      </button>
+
+      <button type="button" id="cancelPhoto" class="secondary">Cancel</button>
+
+      <p id="photoMessage" class="status" role="status"></p>
+
+    </section>
+
+    <section class="schedule-panel">
+
+      <h3>Publication Settings</h3>
+
+      <label for="publicationMode">
+        When would you like to publish?
+      </label>
+
+      <select id="publicationMode">
+
+        <option value="now">Publish Now</option>
+
+        <option value="schedule">Schedule Publication</option>
+
+        <option value="backdate">Backdate Publication</option>
+
+      </select>
+
+      <div id="scheduleFields" hidden>
+
+        <label for="scheduleDate">Publication Date</label>
+
+        <input id="scheduleDate" type="date">
+
+        <label for="scheduleTime">
+          Publication Time (Eastern Time)
+        </label>
+
+        <input id="scheduleTime" type="time">
+
+        <p id="scheduleHelp" class="help">
+          Your entry will become publicly available
+          at the selected date and time in New York,
+          even when your computer is turned off.
+        </p>
+
+      </div>
+
+    </section>
+
+    <p id="editorMessage" class="status" role="status"></p>
+
+    <div class="admin-actions">
+
+      <button id="publishButton" type="submit">
+        Publish Entry
+      </button>
+
+      <button id="previewButton" type="button" class="secondary">Preview Entry</button>
+
+      <button id="cancelEdit" type="button" class="secondary" hidden>Cancel Edit</button>
+
+      <button id="logoutButton" type="button" class="secondary">Sign Out</button>
+
+    </div>
+
+  </form>
+
+</section>
+
+<section id="previewPanel" class="panel" hidden>
+
+  <h2>Entry Preview</h2>
+
+  <p class="help">
+    This preview is visible only to you.
+    Your changes have not been published.
+  </p>
+
+  <p id="previewSchedule" class="scheduled-date"></p>
+
+  <article class="entry">
+
+    <div id="previewDate" class="date"></div>
+
+    <h2 id="previewTitle"></h2>
+
+    <div id="previewBody" class="entry-body"></div>
+
+  </article>
+
+  <button id="closePreview" type="button">
+    Return to Editor
+  </button>
+
+</section>
+
+<section id="scheduledPanel" class="panel" hidden>
+
+  <h2>Scheduled Journal Entries</h2>
+
+  <p class="help">
+    Only you can see these upcoming journal entries.
+    You may edit or delete them before publication.
+  </p>
+
+  <div id="scheduledEntries"></div>
+
+</section>
+
+<section id="archivePanel" class="archive" hidden>
+
+  <label for="archiveSelect">Journal Archive</label>
+
+  <select id="archiveSelect" aria-label="Select journal month"></select>
+
+</section>
+
+<section id="searchPanel" hidden>
+
+  <label for="journalSearch">Search Journal Entries</label>
+
+  <input id="journalSearch" type="search" placeholder="Search by title or keyword">
+
+  <p class="help">
+    Search looks through all published journal entries.
+  </p>
+
+</section>
+
+<p id="archiveCount" class="archive-count" aria-live="polite" hidden></p>
+
+<section id="entries" aria-label="Journal entries">
+  <p>Loading journal entries...</p>
+</section>
+
+</div>
+
+<p class="shell journal-original"><a href="https://victorleewalker.github.io/kindness-and-gratitude/" class="text-link">Open the original journal</a></p></main><div class="journal-signoff shell">
+
+  <p>Kindness is a practice. Gratitude is a way of seeing.</p>
+
+  <p>© <span id="year"></span> Victor Lee Walker</p>
+
+  <p>
+    <a href="../home/">
+      Return to Main Website
+    </a>
+  </p>
+
+</div>
+
+<footer id="connect"><div class="shell footer-content"><div><p class="eyebrow">Victor Lee Walker</p><h2>Let's connect<span>.</span></h2><p>Poet · Writer · Scholar</p></div><div class="footer-links"><a href="../about/">Biography</a><a href="../cv/">Curriculum vitae</a><a href="mailto:victor@victorleewalker.com">Email Victor</a></div><div class="footer-bottom"><span>© 2026 Victor Lee Walker</span><a href="#main">Back to top</a></div></div></footer><script src="../assets/site-nav.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>if (!window.supabase) { document.getElementById('entries').textContent='The journal is temporarily unavailable. Please open the original journal or try again.'; document.getElementById('ownerLogin').disabled=true; document.getElementById('year').textContent=new Date().getFullYear(); } else { let script=document.createElement('script');script.src='../assets/journal-app.js';document.body.appendChild(script); }</script></body></html>
