@@ -47,7 +47,7 @@
     });
   }
 
-  const archive = 'Courtesy of the Victor Lee Walker Archive';
+  const archive = 'Photo courtesy of the Victor Lee Walker Archive';
   const credits = {
     'victor-about.jpeg': 'Photo by Ken Anderson',
     'victor-closeup.jpeg': 'Photo by Ken Anderson',
