@@ -46,4 +46,94 @@
       }
     });
   }
+
+  const archive = 'Courtesy of the Victor Lee Walker Archive';
+  const credits = {
+    'victor-about.jpeg': 'Photography: Ken Anderson',
+    'victor-closeup.jpeg': 'Photography: Ken Anderson',
+    'victor-detroit.jpeg': 'Photography: Ken Anderson',
+    'victor-journal-original.jpeg': 'Photography: Ken Anderson',
+    'victor-journal.jpeg': archive,
+    'victor-original.jpg': archive,
+    'victor-speaking.jpeg': archive,
+    'victor-writing.jpeg': 'Photography: Roy Feldman',
+    'victor-poet-mask.jpeg': archive,
+    'victor-paris.jpeg': archive,
+    'victor-microphone-red.jpeg': 'Photography: Brother’s in Motion',
+    'victor-pool.jpeg': 'Photography: Andrew Potter',
+    'victor-microphone-blue.jpeg': archive
+  };
+
+  const addPhoto = (selector, file, alt, width, height) => {
+    const anchor = document.querySelector(selector);
+    if (!anchor || document.querySelector('img[src$="' + file + '"]')) return;
+    const section = document.createElement('div');
+    section.className = 'shell archive-photo-section';
+    const figure = document.createElement('figure');
+    figure.className = 'archive-photo';
+    const img = document.createElement('img');
+    img.alt = alt;
+    img.width = width;
+    img.height = height;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => section.hidden = true, {once:true});
+    img.src = '../assets/' + file;
+    figure.appendChild(img);
+    section.appendChild(figure);
+    anchor.after(section);
+  };
+
+  const currentPage = document.querySelector('#nav a[aria-current="page"]');
+  if (currentPage) {
+    const page = currentPage.getAttribute('href');
+    if (page === '../about/') {
+      addPhoto('.bio-intro', 'victor-paris.jpeg', 'Victor Lee Walker in front of the Eiffel Tower in Paris', 1742, 2048);
+      addPhoto('#life', 'victor-pool.jpeg', 'Victor Lee Walker playing pool', 401, 604);
+    } else if (page === '../writing/') {
+      addPhoto('.inner-lead', 'victor-poet-mask.jpeg', 'Victor Lee Walker wearing a black mask with the word POET', 768, 960);
+    } else if (page === '../interviews-media/') {
+      addPhoto('.inner-lead', 'victor-microphone-red.jpeg', 'Victor Lee Walker performing at a standing microphone in a red long-sleeve shirt', 608, 960);
+      addPhoto('.video-grid', 'victor-microphone-blue.jpeg', 'Victor Lee Walker wearing a black head wrap and sunglasses, holding a microphone', 422, 472);
+    }
+  }
+
+  document.querySelectorAll('#main img').forEach(img => {
+    const file = (img.getAttribute('src') || '').split('/').pop();
+    if (!credits[file]) return;
+    let figure = img.closest('figure');
+    if (!figure) {
+      figure = document.createElement('figure');
+      figure.className = 'portrait-figure';
+      img.before(figure);
+      figure.appendChild(img);
+    }
+    if (figure.querySelector('.photo-credit')) return;
+    figure.classList.add('captioned-photo');
+    const caption = document.createElement('figcaption');
+    caption.className = 'photo-credit';
+    caption.textContent = credits[file];
+    figure.appendChild(caption);
+  });
+  const previousBioCredit = document.querySelector('.bio-credit');
+  if (previousBioCredit) previousBioCredit.hidden = true;
+
+  const photoStyles = document.createElement('style');
+  photoStyles.textContent = `
+.photo-credit{font-size:clamp(.75rem,1.2vw,.88rem);line-height:1.4;padding:8px 12px;color:#f5eae3;background:#34292f;text-align:center;overflow-wrap:anywhere;letter-spacing:.02em}
+figure.captioned-photo:not(.archive-photo):not(.portrait-figure){display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+figure.captioned-photo:not(.archive-photo):not(.portrait-figure)>img{min-height:0}
+.hero-visual figure.captioned-photo{grid-template-columns:48% 52%;justify-content:stretch}
+.hero-visual figure.captioned-photo>img{grid-column:2;width:100%;height:100%}
+.hero-visual figure.captioned-photo>.photo-credit{grid-column:2}
+.archive-photo-section{margin-block:clamp(20px,4vw,54px)}
+.archive-photo{margin:0 auto;max-width:540px;width:fit-content;max-width:min(540px,100%)}
+.archive-photo img{display:block;max-width:100%;width:auto;height:auto;max-height:660px;object-fit:contain;margin:0 auto}
+.archive-photo .photo-credit{background:#34292f}
+.portrait-figure{width:100%;margin:0}
+@media(max-width:760px){
+ .hero-visual figure.captioned-photo{grid-template-columns:1fr}
+ .hero-visual figure.captioned-photo>img,.hero-visual figure.captioned-photo>.photo-credit{grid-column:1}
+}
+`;
+  document.head.appendChild(photoStyles);
 })();
