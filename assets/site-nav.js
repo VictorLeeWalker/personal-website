@@ -49,18 +49,18 @@
 
   const archive = 'Courtesy of the Victor Lee Walker Archive';
   const credits = {
-    'victor-about.jpeg': 'Photography: Ken Anderson',
-    'victor-closeup.jpeg': 'Photography: Ken Anderson',
-    'victor-detroit.jpeg': 'Photography: Ken Anderson',
-    'victor-journal-original.jpeg': 'Photography: Ken Anderson',
+    'victor-about.jpeg': 'Photo by Ken Anderson',
+    'victor-closeup.jpeg': 'Photo by Ken Anderson',
+    'victor-detroit.jpeg': 'Photo by Ken Anderson',
+    'victor-journal-original.jpeg': 'Photo by Ken Anderson',
     'victor-journal.jpeg': archive,
     'victor-original.jpg': archive,
     'victor-speaking.jpeg': archive,
-    'victor-writing.jpeg': 'Photography: Roy Feldman',
+    'victor-writing.jpeg': 'Photo by Roy Feldman',
     'victor-poet-mask.jpeg': archive,
     'victor-paris.jpeg': archive,
-    'victor-microphone-red.jpeg': 'Photography: Brother’s in Motion',
-    'victor-pool.jpeg': 'Photography: Andrew Potter',
+    'victor-microphone-red.jpeg': 'Photo by Brother’s in Motion',
+    'victor-pool.jpeg': 'Photo by Andrew Potter',
     'victor-microphone-blue.jpeg': archive
   };
 
@@ -83,6 +83,17 @@
     anchor.after(section);
   };
 
+  const replaceLeadPhoto = (file, alt, width, height) => {
+    const figure = document.querySelector('.inner-lead figure');
+    const img = figure && figure.querySelector('img');
+    if (!img) return;
+    figure.classList.add('archive-lead');
+    img.src = '../assets/' + file;
+    img.alt = alt;
+    img.width = width;
+    img.height = height;
+  };
+
   const currentPage = document.querySelector('#nav a[aria-current="page"]');
   if (currentPage) {
     const page = currentPage.getAttribute('href');
@@ -90,9 +101,9 @@
       addPhoto('.bio-intro', 'victor-paris.jpeg', 'Victor Lee Walker in front of the Eiffel Tower in Paris', 1742, 2048);
       addPhoto('#life', 'victor-pool.jpeg', 'Victor Lee Walker playing pool', 401, 604);
     } else if (page === '../writing/') {
-      addPhoto('.inner-lead', 'victor-poet-mask.jpeg', 'Victor Lee Walker wearing a black mask with the word POET', 768, 960);
+      replaceLeadPhoto('victor-poet-mask.jpeg', 'Victor Lee Walker wearing a black mask with the word POET', 768, 960);
     } else if (page === '../interviews-media/') {
-      addPhoto('.inner-lead', 'victor-microphone-red.jpeg', 'Victor Lee Walker performing at a standing microphone in a red long-sleeve shirt', 608, 960);
+      replaceLeadPhoto('victor-microphone-red.jpeg', 'Victor Lee Walker performing at a standing microphone in a red long-sleeve shirt', 608, 960);
       addPhoto('.video-grid', 'victor-microphone-blue.jpeg', 'Victor Lee Walker wearing a black head wrap and sunglasses, holding a microphone', 422, 472);
     }
   }
@@ -130,6 +141,10 @@ figure.captioned-photo:not(.archive-photo):not(.portrait-figure)>img{min-height:
 .archive-photo img{display:block;max-width:100%;width:auto;height:auto;max-height:660px;object-fit:contain;margin:0 auto}
 .archive-photo .photo-credit{background:#34292f}
 .portrait-figure{width:100%;margin:0}
+.inner-with-image figure.archive-lead{aspect-ratio:auto;width:100%;max-width:440px;justify-self:end;background:transparent;grid-template-rows:auto auto}
+.inner-with-image figure.archive-lead>img{width:100%;height:auto;max-height:610px;object-fit:contain;display:block}
+@media(max-width:760px){.inner-with-image figure.archive-lead{justify-self:center}}
+
 @media(max-width:760px){
  .hero-visual figure.captioned-photo{grid-template-columns:1fr}
  .hero-visual figure.captioned-photo>img,.hero-visual figure.captioned-photo>.photo-credit{grid-column:1}
